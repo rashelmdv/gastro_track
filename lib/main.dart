@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
+import 'presentation/screens/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Inicializamos Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-
   runApp(const GastroTrackApp());
 }
 
@@ -25,10 +24,22 @@ class GastroTrackApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text('GastroTrack - Firebase Conectado ✅'),
-        ),
+      // El StreamBuilder escucha si el usuario está logueado o no
+      home: StreamBuilder<User?>(
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          }
+          if (snapshot.hasData) {
+            // Usuario logueado (Luego pondremos aquí la pantalla de inicio)
+            return const Scaffold(
+              body: Center(child: Text('¡Bienvenido a GastroTrack!')),
+            );
+          }
+          // Si no hay usuario, muestra el Login
+          return const LoginScreen();
+        },
       ),
     );
   }
