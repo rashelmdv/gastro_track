@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "113418791692",
+    "project_id": "gastro-track-c6051",
+    "storage_bucket": "gastro-track-c6051.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:113418791692:android:38dd268f8a4edbfa867729",
+        "android_client_info": {
+          "package_name": "com.example.gastro_track"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGyrvRKUaWjGCYImTR7cya-Cfvaaes9Mk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
