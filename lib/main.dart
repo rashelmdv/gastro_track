@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
 import 'presentation/screens/login_screen.dart';
+import 'presentation/screens/home_screen.dart'; // <-- Nueva importación
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,10 +33,8 @@ class GastroTrackApp extends StatelessWidget {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
           if (snapshot.hasData) {
-            // Usuario logueado (Luego pondremos aquí la pantalla de inicio)
-            return const Scaffold(
-              body: Center(child: Text('¡Bienvenido a GastroTrack!')),
-            );
+            // Usuario logueado -> Lo mandamos a la pantalla de gastos
+            return const HomeScreen(); // <-- Cambiado aquí
           }
           // Si no hay usuario, muestra el Login
           return const LoginScreen();
