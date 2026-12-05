@@ -31,4 +31,4 @@ El usuario registra sus gastos diarios (monto y descripción). La aplicación gu
 4. Ejecutar el proyecto: `flutter run`
 
 ---
-*Desarrollado por [Tu Nombre] para la práctica de desarrollo móvil.*
+*Desarrollado por Juan May Hernandez para la práctica de desarrollo móvil.*
